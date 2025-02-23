@@ -1,0 +1,10 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+
+
+/* For Firefox */
+* {
+    scrollbar-width: thin; /* Make scrollbar thin */
+}
