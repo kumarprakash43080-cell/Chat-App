@@ -7,7 +7,7 @@
     "dev": "vite",
     "build": "npx vite build",
     "lint": "eslint .",
-    "start": "serve -s dist -l ${PORT:-3000}",
+      "start": "npx serve -s dist -l ${PORT:-3000}",
      "preview": "vite preview"
   },
   "engines": {
