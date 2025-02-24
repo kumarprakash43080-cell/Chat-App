@@ -4,6 +4,8 @@ import { Image, Send, X, Smile } from "lucide-react";
 import EmojiPicker from 'emoji-picker-react';
 import toast from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const MessageInput = () => {
   const [text, setText] = useState("");
   const [imagePreview, setImagePreview] = useState(null);

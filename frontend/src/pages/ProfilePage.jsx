@@ -3,6 +3,8 @@ import { useAuthStore } from "../store/useAuthStore";
 import { Camera, Mail, User } from "lucide-react";
 import { toast } from "react-hot-toast";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const ProfilePage = () => {
   const { authUser, isUpdatingProfile, updateProfile } = useAuthStore();
   const [selectedImg, setSelectedImg] = useState(null);

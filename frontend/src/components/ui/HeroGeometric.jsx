@@ -47,6 +47,8 @@
 // export default HeroGeometric;
 import { motion } from "framer-motion";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const ElegantShape = ({
   className,
   delay = 0,

@@ -5,6 +5,8 @@ import { Link } from "react-router-dom";
 import AuthImagePattern from "../components/AuthImagePattern";
 import ElegantShape from "../components/ui/ElegantBackground";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [formData, setFormData] = useState({

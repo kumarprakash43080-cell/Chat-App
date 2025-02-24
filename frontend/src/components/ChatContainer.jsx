@@ -7,6 +7,8 @@ import MessageSkeleton from "./skeletons/MessageSkeleton";
 import { useAuthStore } from "../store/useAuthStore";
 import { formatMessageTime } from "../lib/utils";
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const ChatContainer = () => {
   const {
     messages,

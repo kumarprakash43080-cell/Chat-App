@@ -7,6 +7,8 @@ const PREVIEW_MESSAGES = [
   { id: 2, content: "I'm doing great! Just working on some new features.", isSent: true },
 ];
 
+const BASE_URL = import.meta.env.VITE_API_URL;
+
 const SettingsPage = () => {
   const { theme, setTheme } = useThemeStore();
 
