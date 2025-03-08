@@ -10,7 +10,7 @@ const server = http.createServer(app);
 
 const allowedOrigins = process.env.NODE_ENV === 'development' 
   ? ["http://localhost:3000", "http://localhost:3001"] 
-  : [process.env.FRONTEND_URL, "https://chat-app-frontend-divy.onrender.com"];
+  : [process.env.FRONTEND_URL, "https://chat-app-frontend-np2a.onrender.com"];
 
 const io = new Server(server, {
   cors: {

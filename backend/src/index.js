@@ -22,7 +22,7 @@ app.use(express.urlencoded({ limit: '50mb', extended: true }));
 app.use(cors({
   origin: process.env.NODE_ENV === 'development' 
     ? ['http://localhost:3000', 'http://localhost:3001'] 
-    : [process.env.FRONTEND_URL, 'https://chat-app-frontend-divy.onrender.com'],
+    : [process.env.FRONTEND_URL, 'https://chat-app-frontend-np2a.onrender.com'],
   credentials: true,
   methods: ['GET', 'POST', 'PUT', 'DELETE'],
   allowedHeaders: ['Content-Type', 'Authorization']
