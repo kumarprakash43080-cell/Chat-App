@@ -14,8 +14,7 @@ export const connectDB = async () => {
       minPoolSize: 2, // Minimum number of connections in the pool
       retryWrites: true,
       retryReads: true,
-      w: 'majority',
-      directConnection: true,
+      w: 'majority'
     };
     
     console.log("Connecting to MongoDB...");
