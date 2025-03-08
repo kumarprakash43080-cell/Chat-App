@@ -5,12 +5,18 @@ export const generateToken = (userId, res) => {
     expiresIn: "7d",
   });
 
+  // Get domain from environment or use default
+  const domain = process.env.NODE_ENV === "development" 
+    ? undefined 
+    : process.env.COOKIE_DOMAIN || undefined;
+
   res.cookie("jwt", token, {
     maxAge: 7 * 24 * 60 * 60 * 1000, // MS
     httpOnly: true, // prevent XSS attacks cross-site scripting attacks
     sameSite: process.env.NODE_ENV === "development" ? "lax" : "none", // Use 'none' for cross-site in production
     secure: process.env.NODE_ENV !== "development",
-    path: "/"
+    path: "/",
+    domain: domain
   });
 
   return token;

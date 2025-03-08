@@ -53,7 +53,21 @@ if (process.env.NODE_ENV === "production") {
   });
 }
 
-server.listen(PORT, () => {
-  console.log(`Server is running on PORT: ${PORT}`);
-  connectDB();
-});
+// Connect to MongoDB first, then start the server
+const startServer = async () => {
+  try {
+    // First connect to MongoDB
+    await connectDB();
+    
+    // Then start the server
+    server.listen(PORT, () => {
+      console.log(`Server is running on PORT: ${PORT}`);
+    });
+  } catch (error) {
+    console.error("Failed to start server:", error);
+    process.exit(1);
+  }
+};
+
+// Start the server
+startServer();

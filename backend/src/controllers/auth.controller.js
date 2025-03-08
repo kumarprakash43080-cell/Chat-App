@@ -35,26 +35,35 @@ export const signup = async (req, res) => {
     });
 
     if (newUser) {
-      // generate jwt token here
-      const token = generateToken(newUser._id, res);
-      console.log("JWT token generated for new user");
-      
-      await newUser.save();
-      console.log("New user saved to database:", newUser._id);
+      try {
+        // generate jwt token here
+        const token = generateToken(newUser._id, res);
+        console.log("JWT token generated for new user");
+        
+        await newUser.save();
+        console.log("New user saved to database:", newUser._id);
 
-      res.status(201).json({
-        _id: newUser._id,
-        fullName: newUser.fullName,
-        email: newUser.email,
-        profilePic: newUser.profilePic,
-      });
+        res.status(201).json({
+          _id: newUser._id,
+          fullName: newUser.fullName,
+          email: newUser.email,
+          profilePic: newUser.profilePic,
+        });
+      } catch (tokenError) {
+        console.error("Error generating token or saving user:", tokenError);
+        res.status(500).json({ message: "Error creating user account", error: tokenError.message });
+      }
     } else {
       console.log("Invalid user data");
       res.status(400).json({ message: "Invalid user data" });
     }
   } catch (error) {
-    console.log("Error in signup controller", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    console.error("Error in signup controller", error);
+    res.status(500).json({ 
+      message: "Internal Server Error", 
+      error: error.message,
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
   }
 };
 
@@ -76,18 +85,27 @@ export const login = async (req, res) => {
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    const token = generateToken(user._id, res);
-    console.log("JWT token generated for user:", user._id);
+    try {
+      const token = generateToken(user._id, res);
+      console.log("JWT token generated for user:", user._id);
 
-    res.status(200).json({
-      _id: user._id,
-      fullName: user.fullName,
-      email: user.email,
-      profilePic: user.profilePic,
-    });
+      res.status(200).json({
+        _id: user._id,
+        fullName: user.fullName,
+        email: user.email,
+        profilePic: user.profilePic,
+      });
+    } catch (tokenError) {
+      console.error("Error generating token:", tokenError);
+      res.status(500).json({ message: "Error during login process", error: tokenError.message });
+    }
   } catch (error) {
-    console.log("Error in login controller", error.message);
-    res.status(500).json({ message: "Internal Server Error" });
+    console.error("Error in login controller", error);
+    res.status(500).json({ 
+      message: "Internal Server Error", 
+      error: error.message,
+      stack: process.env.NODE_ENV === 'development' ? error.stack : undefined
+    });
   }
 };
 
