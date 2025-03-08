@@ -6,17 +6,24 @@ import cloudinary from "../lib/cloudinary.js";
 export const signup = async (req, res) => {
   const { fullName, email, password } = req.body;
   try {
+    console.log("Signup request received:", { fullName, email });
+    
     if (!fullName || !email || !password) {
+      console.log("Missing required fields");
       return res.status(400).json({ message: "All fields are required" });
     }
 
     if (password.length < 6) {
+      console.log("Password too short");
       return res.status(400).json({ message: "Password must be at least 6 characters" });
     }
 
     const user = await User.findOne({ email });
 
-    if (user) return res.status(400).json({ message: "Email already exists" });
+    if (user) {
+      console.log("Email already exists:", email);
+      return res.status(400).json({ message: "Email already exists" });
+    }
 
     const salt = await bcrypt.genSalt(10);
     const hashedPassword = await bcrypt.hash(password, salt);
@@ -29,8 +36,11 @@ export const signup = async (req, res) => {
 
     if (newUser) {
       // generate jwt token here
-      generateToken(newUser._id, res);
+      const token = generateToken(newUser._id, res);
+      console.log("JWT token generated for new user");
+      
       await newUser.save();
+      console.log("New user saved to database:", newUser._id);
 
       res.status(201).json({
         _id: newUser._id,
@@ -39,6 +49,7 @@ export const signup = async (req, res) => {
         profilePic: newUser.profilePic,
       });
     } else {
+      console.log("Invalid user data");
       res.status(400).json({ message: "Invalid user data" });
     }
   } catch (error) {
@@ -50,18 +61,23 @@ export const signup = async (req, res) => {
 export const login = async (req, res) => {
   const { email, password } = req.body;
   try {
+    console.log("Login request received:", { email });
+    
     const user = await User.findOne({ email });
 
     if (!user) {
+      console.log("User not found:", email);
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
     const isPasswordCorrect = await bcrypt.compare(password, user.password);
     if (!isPasswordCorrect) {
+      console.log("Incorrect password for user:", email);
       return res.status(400).json({ message: "Invalid credentials" });
     }
 
-    generateToken(user._id, res);
+    const token = generateToken(user._id, res);
+    console.log("JWT token generated for user:", user._id);
 
     res.status(200).json({
       _id: user._id,
