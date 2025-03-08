@@ -12,15 +12,17 @@ services:
       - key: NODE_ENV
         value: production
       - key: MONGODB_URI
-        sync: false
+        value: mongodb+srv://divyprajapati2507:GcSUua10Ksj3U1pZ@cluster0.hv5xe.mongodb.net/chatify?retryWrites=true&w=majority&appName=Cluster0
       - key: JWT_SECRET
-        sync: false
+        value: musecretkey
       - key: CLOUDINARY_CLOUD_NAME
-        sync: false
+        value: dw0n7ijuj
       - key: CLOUDINARY_API_KEY
-        sync: false
+        value: 859165712665743
       - key: CLOUDINARY_API_SECRET
-        sync: false
+        value: HGW9Vq6-fIbzXaZFR7_yqEoE00M
+      - key: FRONTEND_URL
+        value: https://chat-app-frontend-np2a.onrender.com
 
   # Frontend service
   - type: static
@@ -33,4 +35,4 @@ services:
       - key: NODE_VERSION
         value: 18.19.0
       - key: VITE_API_URL
-        sync: false 
+        value: https://chat-app-backend-hvmz.onrender.com/api 

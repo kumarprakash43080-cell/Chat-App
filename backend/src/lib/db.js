@@ -15,12 +15,22 @@ export const connectDB = async () => {
       retryWrites: true,
       retryReads: true,
       w: 'majority',
+      directConnection: true,
     };
     
     console.log("Connecting to MongoDB...");
-    console.log("MongoDB URI length:", process.env.MONGODB_URI ? process.env.MONGODB_URI.length : 0);
     
-    const conn = await mongoose.connect(process.env.MONGODB_URI, options);
+    // Get the MongoDB URI from environment variables
+    const uri = process.env.MONGODB_URI;
+    
+    if (!uri) {
+      throw new Error("MONGODB_URI is not defined in environment variables");
+    }
+    
+    console.log("MongoDB URI length:", uri.length);
+    
+    // Connect to MongoDB
+    const conn = await mongoose.connect(uri, options);
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {
     console.error("MongoDB connection error:", error);
