@@ -2,16 +2,16 @@ import mongoose from "mongoose";
 
 export const connectDB = async () => {
   try {
-    // Set mongoose connection options
+   
     mongoose.set('strictQuery', false);
     
-    // Connection options with increased timeouts and retry settings
+   
     const options = {
-      serverSelectionTimeoutMS: 60000, // 60 seconds (default: 30s)
-      socketTimeoutMS: 45000, // 45 seconds (default: 30s)
-      connectTimeoutMS: 30000, // 30 seconds
-      maxPoolSize: 10, // Maximum number of connections in the pool
-      minPoolSize: 2, // Minimum number of connections in the pool
+      serverSelectionTimeoutMS: 60000,
+      socketTimeoutMS: 45000, 
+      connectTimeoutMS: 30000, 
+      maxPoolSize: 10, 
+      minPoolSize: 2,
       retryWrites: true,
       retryReads: true,
       w: 'majority'
@@ -19,7 +19,7 @@ export const connectDB = async () => {
     
     console.log("Connecting to MongoDB...");
     
-    // Get the MongoDB URI from environment variables
+   
     const uri = process.env.MONGODB_URI;
     
     if (!uri) {
@@ -28,7 +28,7 @@ export const connectDB = async () => {
     
     console.log("MongoDB URI length:", uri.length);
     
-    // Connect to MongoDB
+ 
     const conn = await mongoose.connect(uri, options);
     console.log(`MongoDB connected: ${conn.connection.host}`);
   } catch (error) {

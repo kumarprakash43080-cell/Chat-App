@@ -75,7 +75,7 @@ export const useAuthStore = create((set, get) => ({
     } catch (error) {
       console.error("Login error:", error);
       
-      // More detailed error handling
+    
       if (error.response) {
         toast.error(error.response.data.message || "Login failed");
         console.error("Error response:", error.response.data);
@@ -111,7 +111,7 @@ export const useAuthStore = create((set, get) => ({
 
       console.log("Sending profile update request...");
       
-      // Log the request data size
+     
       const dataSize = new Blob([JSON.stringify(data)]).size;
       console.log(`Request data size: ${dataSize / (1024 * 1024)} MB`);
 
@@ -128,7 +128,7 @@ export const useAuthStore = create((set, get) => ({
         throw new Error("Invalid response from server");
       }
 
-      // Update the local state with the new user data
+      
       set({ 
         authUser: {
           ...get().authUser,
@@ -140,18 +140,17 @@ export const useAuthStore = create((set, get) => ({
     } catch (error) {
       console.error("Error updating profile:", error);
       
-      // More detailed error logging
+     
       if (error.response) {
-        // The request was made and the server responded with a status code
-        // that falls out of the range of 2xx
+      
         console.error("Response data:", error.response.data);
         console.error("Response status:", error.response.status);
         console.error("Response headers:", error.response.headers);
       } else if (error.request) {
-        // The request was made but no response was received
+       
         console.error("No response received:", error.request);
       } else {
-        // Something happened in setting up the request that triggered an Error
+        
         console.error("Error setting up request:", error.message);
       }
 

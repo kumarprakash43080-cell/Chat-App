@@ -13,13 +13,12 @@ export const axiosInstance = axios.create({
   }
 });
 
-// Add request interceptor for debugging
 axiosInstance.interceptors.request.use(
   (config) => {
-    // Ensure withCredentials is always true
+   
     config.withCredentials = true;
     
-    // Only log in development mode
+   
     if (import.meta.env.MODE === 'development') {
       console.log('Request being sent:', {
         url: config.url,
@@ -51,7 +50,7 @@ axiosInstance.interceptors.response.use(
     return response;
   },
   (error) => {
-    // Always log errors, but with different detail levels
+    
     if (import.meta.env.MODE === 'development') {
       console.error('Response error:', error.response ? {
         status: error.response.status,
